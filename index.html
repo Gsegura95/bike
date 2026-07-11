@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PA Motorcycle Permit Practice Test — 84 Questions</title>
+<style>
+:root {
+  --bg:#06111f; --panel:#0b1d33; --panel2:#102943; --text:#f3f7fb;
+  --muted:#a8bdd0; --accent:#55b7ff; --good:#35d07f; --bad:#ff6b6b; --warn:#ffd166;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#06111f,#0b1830);color:var(--text)}
+header{position:sticky;top:0;z-index:10;background:rgba(6,17,31,.96);backdrop-filter:blur(8px);border-bottom:1px solid #24415e;padding:16px}
+.wrap{max-width:980px;margin:auto}
+h1{margin:0 0 8px;font-size:clamp(22px,4vw,34px)}
+.sub{color:var(--muted);margin:0}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}
+.primary{background:var(--accent);color:#00111e}
+.secondary{background:#1b3b5c;color:white}
+.danger{background:#5a2430;color:white}
+main{padding:22px 14px 60px}
+.progress{height:10px;background:#17314c;border-radius:999px;overflow:hidden;margin-top:12px}
+.progress>div{height:100%;width:0;background:var(--accent);transition:.25s}
+.card{background:var(--panel);border:1px solid #1f3f5d;border-radius:16px;padding:18px;margin:0 0 16px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.qnum{color:var(--accent);font-weight:800;margin-bottom:8px}
+.question{font-size:18px;line-height:1.45;margin-bottom:14px}
+.note{background:#4f4215;color:#fff1b8;border:1px solid #806d23;padding:10px;border-radius:10px;margin-bottom:12px}
+.choice{display:block;background:var(--panel2);border:1px solid #294d6c;border-radius:12px;padding:12px;margin:9px 0;cursor:pointer}
+.choice:hover{border-color:var(--accent)}
+.choice input{margin-right:10px;transform:scale(1.15)}
+.result{display:none;margin-top:14px;padding:12px;border-radius:10px;line-height:1.45}
+.correct{background:rgba(53,208,127,.13);border:1px solid var(--good)}
+.incorrect{background:rgba(255,107,107,.13);border:1px solid var(--bad)}
+.summary{display:none;background:#0d2740;border:2px solid var(--accent);border-radius:16px;padding:20px;margin-bottom:22px}
+.score{font-size:34px;font-weight:900}
+.small{color:var(--muted)}
+.jump{display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:7px;margin-top:14px}
+.jump button{padding:8px;background:#183754;color:white}
+.jump button.answered{background:#245b7f}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media print{header .controls,.progress,.jump{display:none} body{background:white;color:black} .card{break-inside:avoid;color:black;background:white}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<h1>PA Motorcycle Permit Practice Test</h1>
+<p class="sub">84 sample questions from the Pennsylvania Motorcycle Operator Manual</p>
+<div class="controls">
+<button class="primary" onclick="gradeTest()">Grade Test</button>
+<button class="secondary" onclick="scrollToUnanswered()">Go to First Unanswered</button>
+<button class="secondary" onclick="window.print()">Print</button>
+<button class="danger" onclick="resetTest()">Reset</button>
+</div>
+<div class="progress"><div id="bar"></div></div>
+<div id="progressText" class="small" style="margin-top:6px">0 of 84 answered</div>
+</div>
+</header>
+
+<main class="wrap">
+<div id="summary" class="summary"></div>
+<div class="jump" id="jump"></div>
+<div id="test"></div>
+</main>
+
+<footer>Study reference: PennDOT Motorcycle Operator Manual, PUB 147.</footer>
+
+<script>
+const questions = [{"num": 1, "question": "When adjusting your mirrors to carry a passenger, the passenger should:", "choices": ["Stand behind the motorcycle.", "Sit on the seat with you.", "Adjust the mirror while you sit on the motorcycle.", "Stand beside the motorcycle in the blind spot."], "answer": "B", "page": 31, "imageNote": false}, {"num": 2, "question": "A passenger should:", "choices": ["Hold onto the seat strap.", "Hold onto the side of the seat.", "Hold onto the operator’s waist.", "Not ride without a backrest."], "answer": "C", "page": 32, "imageNote": false}, {"num": 3, "question": "When the motorcycle is stopped at an intersection, a passenger should:", "choices": ["Keep both feet on the foot pegs.", "Place one foot on the ground.", "Place both feet on the ground.", "Move back on the seat."], "answer": "A", "page": 33, "imageNote": false}, {"num": 4, "question": "When carrying a passenger:", "choices": ["You will have more balance.", "You will be able to slow more quickly.", "It will take longer to accelerate and slow down.", "You will have less chance of skidding."], "answer": "C", "page": 32, "imageNote": false}, {"num": 5, "question": "When riding with passengers, you should:", "choices": ["Start slowing sooner.", "Use only your front brake to slow.", "Never talk to them.", "Start in the center of the lane."], "answer": "A", "page": 32, "imageNote": false}, {"num": 6, "question": "When carrying loads:", "choices": ["Keep the load behind the rear axle.", "Secure the load with a rope.", "Fasten the load against the frame on the back of the seat.", "Keep the load low and as far forward as possible."], "answer": "D", "page": 32, "imageNote": false}, {"num": 7, "question": "A group of riders move from a staggered formation into a single file when:", "choices": ["Riding at night.", "Traffic is heavy.", "Stopping at intersections.", "Turning corners."], "answer": "D", "page": 34, "imageNote": false}, {"num": 8, "question": "In this picture, riders are in a staggered formation. The following distance between A and C should be at least:", "choices": ["Four seconds.", "One second.", "One car length.", "Two seconds."], "answer": "D", "page": 33, "imageNote": true}, {"num": 9, "question": "Riders in a staggered formation will be passing a car. After the lead rider passes, he/she should:", "choices": ["Return to the right portion of the lane.", "Return to the center portion of the lane.", "Return to the left portion of the lane.", "Signal the others to follow."], "answer": "C", "page": 34, "imageNote": false}, {"num": 10, "question": "Alcohol enters the bloodstream and quickly reaches the brain. What is affected first?", "choices": ["Judgment.", "Speech.", "Balance.", "Vision."], "answer": "A", "page": 38, "imageNote": false}, {"num": 11, "question": "Alcohol first affects your:", "choices": ["Vision.", "Speech.", "Judgment.", "Balance."], "answer": "C", "page": 38, "imageNote": false}, {"num": 12, "question": "Approximately half of all motorcycle crash fatalities are caused by:", "choices": ["Road conditions.", "The rider’s helmet.", "Alcohol impairment.", "Mechanical failure."], "answer": "C", "page": 35, "imageNote": false}, {"num": 13, "question": "If you don’t control your drinking:", "choices": ["Ride slower.", "Allow at least an hour for each drink before riding.", "Exercise or dance to wear the drinks off.", "Drink hot coffee to be alert."], "answer": "B", "page": 38, "imageNote": false}, {"num": 14, "question": "Studies show that almost half of all riders killed in motorcycle crashes:", "choices": ["Had poor eyesight.", "Had been drinking.", "Were speeding.", "Were unskilled."], "answer": "B", "page": 35, "imageNote": false}, {"num": 15, "question": "The ability to think clearly and ride safely is affected by as little as:", "choices": ["1 drink.", "6 drinks.", "3 drinks.", "2 drinks."], "answer": "A", "page": 35, "imageNote": false}, {"num": 16, "question": "If you drink 4 typical drinks, what is the least amount of alcohol remaining in your body after 2 hours?", "choices": ["2 drinks.", "3 drinks.", "1 drink.", "4 drinks."], "answer": "A", "page": 36, "imageNote": false}, {"num": 17, "question": "For greatest safety, your helmet should:", "choices": ["Fit tightly at the base; loosely at the top.", "Fit loosely all the way around.", "Fit snugly all the way around.", "Be worn only on long rides."], "answer": "C", "page": 4, "imageNote": false}, {"num": 18, "question": "The single most important thing you can do to improve your chances of surviving a crash is to:", "choices": ["Lay the motorcycle down before hitting an obstacle.", "Wear a securely fastened helmet.", "Be familiar with the motorcycle.", "Ride in the center portion of the lane."], "answer": "B", "page": 3, "imageNote": false}, {"num": 19, "question": "Wearing a helmet can reduce the chance of a fatal head injury in:", "choices": ["Low-speed crashes only.", "Single-vehicle crashes only.", "Any crash, regardless of speed.", "High-speed crashes only."], "answer": "C", "page": 3, "imageNote": false}, {"num": 20, "question": "Wearing a helmet will:", "choices": ["Reduce your chances of neck and head injuries.", "Increase your chances of a neck injury.", "Reduce your vision by two-thirds.", "Neither reduce nor increase your chances of a head injury."], "answer": "A", "page": 3, "imageNote": false}, {"num": 21, "question": "Of the following, which one gives the most eye and face protection while riding?", "choices": ["Goggles.", "A windshield.", "A faceshield.", "Sunglasses."], "answer": "C", "page": 4, "imageNote": false}, {"num": 22, "question": "While riding an unfamiliar motorcycle:", "choices": ["Do not shift above third gear.", "Stay in the right portion of the lane.", "Have the owner ride with you.", "Allow extra room for stopping."], "answer": "D", "page": 7, "imageNote": false}, {"num": 23, "question": "The engine cut-off switch is usually located:", "choices": ["Near the clutch.", "On the left handlebar.", "Near the right hand grip.", "On the top of the gas tank."], "answer": "C", "page": 6, "imageNote": false}, {"num": 24, "question": "With a properly adjusted mirror you can see:", "choices": ["The lane beside you.", "The lane behind you.", "Part of the lane beside you and behind you.", "Everything behind and to the side."], "answer": "C", "page": 7, "imageNote": false}, {"num": 25, "question": "When slowing for a normal stop:", "choices": ["Use only the rear brake.", "Use less throttle and the front brake only.", "Shift down through the gears as you slow.", "Pull in the clutch and coast."], "answer": "C", "page": 9, "imageNote": false}, {"num": 26, "question": "When turning, you should:", "choices": ["Watch the center line.", "Look straight ahead.", "Look at the guard rail.", "Look through the turn."], "answer": "D", "page": 10, "imageNote": false}, {"num": 27, "question": "Which one of the following statements is correct?", "choices": ["Press left, lean left, go right.", "Press left, lean left, go left.", "Press left, lean right, go right.", "Press right, lean right, go left."], "answer": "B", "page": 10, "imageNote": false}, {"num": 28, "question": "While in a turn, it is best to:", "choices": ["Maintain a steady speed or gradually accelerate.", "Slow down.", "Use your brakes.", "Accelerate and look straight ahead."], "answer": "A", "page": 11, "imageNote": false}, {"num": 29, "question": "If you need to slow down while turning:", "choices": ["Apply the rear brake, and lean farther into the turn.", "Never apply the brakes.", "Use caution and apply both brakes.", "Apply the rear brake only."], "answer": "C", "page": 10, "imageNote": false}, {"num": 30, "question": "To make a normal stop, use:", "choices": ["The rear brake first.", "Both brakes, and downshift.", "The front brake and downshift.", "The rear brake only."], "answer": "B", "page": 10, "imageNote": false}, {"num": 31, "question": "Your motorcycle has two brakes. Use both brakes:", "choices": ["Only for emergency stops.", "While swerving.", "Every time you slow or stop.", "Only for normal stops."], "answer": "C", "page": 10, "imageNote": false}, {"num": 32, "question": "In a normal turn:", "choices": ["Lean your motorcycle more than your body.", "Lean your motorcycle and your body at the same angle.", "Do not lean.", "Lean your body more than your motorcycle."], "answer": "B", "page": 11, "imageNote": false}, {"num": 33, "question": "In slow tight turns:", "choices": ["Lean the motorcycle only, and keep your body straight.", "Lean your body more than the motorcycle.", "Lean with the motorcycle.", "Do not lean."], "answer": "A", "page": 11, "imageNote": false}, {"num": 34, "question": "To reduce speed before turning:", "choices": ["Shift to neutral.", "Pull in the clutch and use both brakes.", "Apply the rear brake only.", "Close the throttle and apply both brakes."], "answer": "D", "page": 10, "imageNote": false}, {"num": 35, "question": "When turning, it is important to:", "choices": ["Look straight ahead.", "Slow after starting into the turn.", "Reduce speed coming out of the turn.", "Look through the turn to where you want to go."], "answer": "D", "page": 10, "imageNote": false}, {"num": 36, "question": "It is important to search the road for escape routes:", "choices": ["Through alleyways.", "At intersections.", "When riding a borrowed motorcycle.", "On curves."], "answer": "B", "page": 16, "imageNote": false}, {"num": 37, "question": "To make good judgments in traffic, you need to first:", "choices": ["Be able to swerve.", "Search ahead.", "Watch for pedestrians.", "Know how to stop quickly."], "answer": "B", "page": 16, "imageNote": false}, {"num": 38, "question": "The car driver is signaling for a left turn. The rider should:", "choices": ["Hold speed and center lane position.", "Slow and move away from approaching vehicles.", "Increase speed and move left.", "Increase speed and stay in the center of the lane."], "answer": "B", "page": 18, "imageNote": true}, {"num": 39, "question": "You should make a special point of checking traffic to the rear:", "choices": ["Before starting into a curve.", "When you approach an intersection.", "When carrying a passenger.", "Before slowing."], "answer": "D", "page": 21, "imageNote": false}, {"num": 40, "question": "When preparing to pass, it is usually better to:", "choices": ["Signal, check your left mirror, and look left.", "Signal, move into the left lane, and accelerate.", "Signal and check your left mirror.", "Signal, check your left mirror, and speed up."], "answer": "A", "page": 14, "imageNote": false}, {"num": 41, "question": "Riding in the center lane position:", "choices": ["Keeps others from seeing you.", "Is the safest place when approaching intersections.", "Keeps others from sharing your lane.", "Should be avoided if possible."], "answer": "C", "page": 15, "imageNote": false}, {"num": 42, "question": "To discourage other drivers from sharing your lane, it is usually best to:", "choices": ["Ride in the left portion of your lane.", "Ride in the center portion of your lane.", "Ride next to another vehicle.", "Ride in the right portion of your lane."], "answer": "B", "page": 15, "imageNote": false}, {"num": 43, "question": "Keeping a cushion of space around your motorcycle:", "choices": ["Is only necessary for beginning motorcyclists.", "Allows you time and space to react.", "Allows you to weave through traffic when you need to.", "Makes you more vulnerable."], "answer": "B", "page": 11, "imageNote": false}, {"num": 44, "question": "To spot approaching traffic and maintain a space cushion in the illustration above:", "choices": ["Ride in the center of the lane.", "Move right and lean away from the turn.", "Do not lean.", "Ride in the left portion of the lane."], "answer": "A", "page": 26, "imageNote": true}, {"num": 45, "question": "You plan to make a right turn after stopping at an intersection. Usually it is best to:", "choices": ["Let the traffic coming from behind pass around you.", "Turn from the center portion of the lane.", "Turn from the right portion of the lane.", "Turn from the left portion of the lane."], "answer": "B", "page": 15, "imageNote": false}, {"num": 46, "question": "Following close to vehicles in front of you:", "choices": ["Helps you see hazards in the road.", "Is safer at night.", "Protects you in heavy traffic.", "Is a factor in crashes caused by motorcyclists."], "answer": "D", "page": 12, "imageNote": false}, {"num": 47, "question": "When following a car, you should try to:", "choices": ["Ride where the driver can see you in the rear-view mirror.", "Ride next to another car to be more visible.", "Ride in the left side of the lane.", "Ride in the right side of the lane."], "answer": "A", "page": 13, "imageNote": false}, {"num": 48, "question": "At intersections, the most common cause of motorcycle/car crashes is:", "choices": ["Drivers entering a rider’s right of way.", "Riders not seeing drivers enter from side streets.", "Drivers tailgating riders.", "Riders not yielding to oncoming traffic."], "answer": "A", "page": 17, "imageNote": false}, {"num": 49, "question": "Car/motorcycle crashes are most common:", "choices": ["At intersections.", "At night.", "When the rider is speeding.", "On freeways."], "answer": "A", "page": 17, "imageNote": false}, {"num": 50, "question": "Making eye contact with a driver at an intersection:", "choices": ["Is a sure sign that the driver will probably yield.", "Is important if the driver is pulling out from a side street.", "Does not mean that the driver sees you.", "Confuses them."], "answer": "C", "page": 17, "imageNote": false}, {"num": 51, "question": "The greatest danger for a rider when passing parked cars is:", "choices": ["A car backing into a parking space.", "A car pulling out.", "A car door being opened.", "Someone stepping from between cars."], "answer": "B", "page": 19, "imageNote": false}, {"num": 52, "question": "In this picture, the light most likely to make the motorcycle noticeable to the car driver is the:", "choices": ["Brake light.", "Taillight.", "Headlight.", "Turn signal."], "answer": "D", "page": 21, "imageNote": true}, {"num": 53, "question": "When riding in traffic at night, the best way to locate bumps in the road is to:", "choices": ["Look over the cars ahead.", "Put your headlights on high beam.", "Read the road signs.", "Watch the taillights of the car ahead."], "answer": "D", "page": 23, "imageNote": false}, {"num": 54, "question": "The best way to help others see your motorcycle is to:", "choices": ["Ride in the left portion of the lane.", "Wear a white helmet.", "Stay in the center portion of the lane.", "Ride with your headlight turned on."], "answer": "D", "page": 20, "imageNote": false}, {"num": 55, "question": "Not turning off a turn signal is most likely to:", "choices": ["Encourage other drivers to pull into your path.", "Keep others from noticing your brake light.", "Reduce your chances of a crash because other drivers stay clear.", "Encourage others to follow you too closely."], "answer": "A", "page": 21, "imageNote": false}, {"num": 56, "question": "Make a special point to use your mirrors:", "choices": ["On long trips.", "When riding through an intersection.", "When following a vehicle.", "Before slowing or stopping."], "answer": "D", "page": 21, "imageNote": false}, {"num": 57, "question": "Before changing lanes to the left:", "choices": ["Check your left mirror and look to the left.", "Check the right mirror, then the left mirror.", "Check the left mirror, then the right mirror.", "Use your horn and speed up."], "answer": "A", "page": 22, "imageNote": false}, {"num": 58, "question": "The best gear to wear to be seen at night is:", "choices": ["Fluorescent clothing.", "A white helmet.", "Reflective clothing.", "A red jacket."], "answer": "C", "page": 23, "imageNote": false}, {"num": 59, "question": "To see better when following a car at night:", "choices": ["Increase your following distance and use your low beam.", "Use the headlights of the vehicle ahead.", "Pass when safe and use your high beam.", "Drop far back and use your high beam."], "answer": "B", "page": 23, "imageNote": false}, {"num": 60, "question": "When riding at night:", "choices": ["Always ride in the center lane.", "Ride with flashers on.", "Wear reflective clothing.", "Follow closer to the vehicle ahead for safety."], "answer": "C", "page": 23, "imageNote": false}, {"num": 61, "question": "If you lock the front tire when stopping:", "choices": ["Release the rear brake.", "Keep the front brake locked until fully stopped.", "Keep both brakes locked.", "Release and reapply the front brake."], "answer": "D", "page": 23, "imageNote": false}, {"num": 62, "question": "In the picture above, the rear wheel locks while trying to stop quickly. It is usually best to:", "choices": ["Maintain position and release the rear brake.", "Lean the motorcycle and release the rear brake.", "Release the front brake and keep the rear brake locked.", "Keep the rear wheel locked until stopped."], "answer": "D", "page": 23, "imageNote": true}, {"num": 63, "question": "When swerving, it is important to:", "choices": ["Always brake before swerving.", "Separate braking from swerving.", "Always brake after swerving.", "Swerve in the direction the hazard is traveling."], "answer": "B", "page": 25, "imageNote": false}, {"num": 64, "question": "To ride over metal bridge gratings:", "choices": ["Ride straight across.", "Weave (zig-zag) across.", "Cross at a sharp angle without changing lanes.", "Speed up."], "answer": "A", "page": 28, "imageNote": false}, {"num": 65, "question": "To ride over an object on the road:", "choices": ["Stay seated until you have crossed it.", "Rise slightly off the seat.", "Edge across it.", "Grip the gas tank with your knees."], "answer": "B", "page": 27, "imageNote": false}, {"num": 66, "question": "When riding over an obstacle, it is usually best to:", "choices": ["Keep a normal seat position.", "Rise slightly off the seat.", "Grip the gas tank with your knees.", "Lean forward as much as possible."], "answer": "B", "page": 27, "imageNote": false}, {"num": 67, "question": "On a paved, two-lane road, sand and gravel are most likely to collect:", "choices": ["In the left wheel track.", "Near the center of the road.", "Near the sides of the road.", "In the center of the lane."], "answer": "C", "page": 27, "imageNote": false}, {"num": 68, "question": "On a wet road, it will usually be most slippery:", "choices": ["On loose gravel.", "In the left wheel track.", "In the right wheel track.", "In the center portion of the lane."], "answer": "D", "page": 27, "imageNote": false}, {"num": 69, "question": "To handle a slippery surface, it is best to:", "choices": ["Use the rear brake lightly while crossing.", "Slow down before reaching it.", "Gradually accelerate.", "Downshift when you reach it."], "answer": "B", "page": 27, "imageNote": false}, {"num": 70, "question": "To stop on wet pavement:", "choices": ["Apply the front brake only if the wheel begins to slide.", "Coast to a stop.", "Apply the rear brake only.", "Apply the front and rear brakes together."], "answer": "D", "page": 27, "imageNote": false}, {"num": 71, "question": "When riding where sand and gravel have collected on paved roads, you should:", "choices": ["Downshift and use more throttle.", "Pull in the clutch.", "Only use the rear brake to slow down.", "Avoid sudden changes in speed or direction."], "answer": "D", "page": 27, "imageNote": false}, {"num": 72, "question": "If the rear tire goes flat:", "choices": ["You will not be able to maintain control.", "You will lose power to the rear wheel.", "The back of the motorcycle will jerk from side to side.", "The steering will feel heavy."], "answer": "C", "page": 29, "imageNote": false}, {"num": 73, "question": "If you have a flat tire while riding, hold the handle grips firmly and:", "choices": ["Gently apply both brakes.", "Use the brake of the good tire or avoid braking.", "Continue to the nearest repair facility.", "Use only the brake that controls the flat tire."], "answer": "B", "page": 29, "imageNote": false}, {"num": 74, "question": "When the front tire goes flat while riding:", "choices": ["Apply the front brake.", "You will not be able to control the motorcycle.", "Apply the rear brake and steer to the edge of the road.", "Steer to the right and apply both brakes."], "answer": "C", "page": 29, "imageNote": false}, {"num": 75, "question": "When the front tire goes flat:", "choices": ["The steering will feel heavy.", "It has no effect on handling.", "The back of the motorcycle will jerk from side to side.", "You will lose power to the brakes."], "answer": "A", "page": 29, "imageNote": false}, {"num": 76, "question": "If your throttle sticks:", "choices": ["Squeeze the clutch and use the engine cut-off switch.", "Shift to neutral and apply both brakes.", "Downshift and apply both brakes.", "Apply the front brake."], "answer": "A", "page": 29, "imageNote": false}, {"num": 77, "question": "In the picture above, it is usually best to:", "choices": ["Speed up to get by quickly.", "Ride in position 3.", "Ride in position 1.", "Ride in position 2 or 3."], "answer": "D", "page": 12, "imageNote": true}, {"num": 78, "question": "In this picture, A, B, and C are riding as a group. To pass, rider B should:", "choices": ["Complete the pass in front of A.", "Pass with C.", "Return to the lane and ride next to A.", "Return to the right portion of the lane behind A."], "answer": "D", "page": 34, "imageNote": true}, {"num": 79, "question": "To create more space in the situation pictured above, you should:", "choices": ["Ride in the right portion of the lane.", "Adjust speed and stay in the center of the lane.", "Move to the left lane.", "Pass the car on your left."], "answer": "B", "page": 15, "imageNote": true}, {"num": 80, "question": "Most motorcycle/car crashes:", "choices": ["Occur because a car driver pulls into the path of the motorcycle.", "Result in minor injuries.", "Occur because a motorcyclist turns left in front of a vehicle.", "Occur because of speeding."], "answer": "A", "page": 17, "imageNote": false}, {"num": 81, "question": "You are preparing to move to the left lane, as pictured above. To spot cars passing beside you, it is best to:", "choices": ["Slow and look in the left mirror.", "Look in the left mirror.", "Speed up and look in the left mirror.", "Turn your head to the left."], "answer": "D", "page": 22, "imageNote": true}, {"num": 82, "question": "To adjust for traffic and avoid debris in the curve pictured, ride:", "choices": ["In position 3.", "In position 2.", "Without leaning.", "In position 1."], "answer": "B", "page": 26, "imageNote": true}, {"num": 83, "question": "To cross tracks that run parallel to your course:", "choices": ["Edge gradually across.", "Move into the opposing lane to cross at a 90-degree angle.", "Wait for the tracks to end.", "Move away, then turn and cross at an angle of at least 45 degrees."], "answer": "D", "page": 28, "imageNote": false}, {"num": 84, "question": "In this picture, the rider in the most dangerous position is:", "choices": ["Rider B.", "Rider C.", "Rider A.", "None."], "answer": "A", "page": 12, "imageNote": true}];
+const letters = ["A","B","C","D"];
+
+function render() {
+  const test = document.getElementById("test");
+  const jump = document.getElementById("jump");
+  test.innerHTML = "";
+  jump.innerHTML = "";
+  questions.forEach(q => {
+    const card = document.createElement("section");
+    card.className = "card";
+    card.id = "q" + q.num;
+    let note = q.imageNote ? '<div class="note">⚠️ This question refers to an illustration in the official manual. The wording and answer choices are preserved here.</div>' : '';
+    card.innerHTML = `
+      <div class="qnum">Question ${q.num} of 84</div>
+      <div class="question">${q.question}</div>
+      ${note}
+      ${q.choices.map((c,i)=>`
+        <label class="choice">
+          <input type="radio" name="q${q.num}" value="${letters[i]}" onchange="updateProgress()">
+          <strong>${letters[i]}.</strong> ${c}
+        </label>`).join("")}
+      <div class="result" id="r${q.num}"></div>`;
+    test.appendChild(card);
+
+    const jb = document.createElement("button");
+    jb.textContent = q.num;
+    jb.id = "j" + q.num;
+    jb.onclick = () => card.scrollIntoView({behavior:"smooth",block:"start"});
+    jump.appendChild(jb);
+  });
+}
+
+function updateProgress() {
+  let answered = 0;
+  questions.forEach(q => {
+    const selected = document.querySelector(`input[name="q${q.num}"]:checked`);
+    const j = document.getElementById("j"+q.num);
+    if (selected) { answered++; j.classList.add("answered"); }
+    else j.classList.remove("answered");
+  });
+  document.getElementById("bar").style.width = (answered/questions.length*100)+"%";
+  document.getElementById("progressText").textContent = `${answered} of ${questions.length} answered`;
+}
+
+function gradeTest() {
+  let correct = 0, unanswered = 0;
+  questions.forEach(q => {
+    const selected = document.querySelector(`input[name="q${q.num}"]:checked`);
+    const result = document.getElementById("r"+q.num);
+    result.style.display = "block";
+    const correctText = q.choices[letters.indexOf(q.answer)];
+    if (!selected) {
+      unanswered++;
+      result.className = "result incorrect";
+      result.innerHTML = `<strong>Unanswered.</strong> Correct answer: <strong>${q.answer}. ${correctText}</strong><br><span class="small">Manual page ${q.page}</span>`;
+    } else if (selected.value === q.answer) {
+      correct++;
+      result.className = "result correct";
+      result.innerHTML = `<strong>Correct.</strong> ${q.answer}. ${correctText}<br><span class="small">Manual page ${q.page}</span>`;
+    } else {
+      result.className = "result incorrect";
+      result.innerHTML = `<strong>Incorrect.</strong> You chose ${selected.value}. Correct answer: <strong>${q.answer}. ${correctText}</strong><br><span class="small">Manual page ${q.page}</span>`;
+    }
+  });
+  const pct = Math.round(correct/questions.length*100);
+  const pass = pct >= 80;
+  const summary = document.getElementById("summary");
+  summary.style.display = "block";
+  summary.innerHTML = `
+    <div class="score">${correct} / ${questions.length} — ${pct}%</div>
+    <p><strong>${pass ? "Passing score" : "Keep studying"}</strong> (80% benchmark)</p>
+    <p class="small">Incorrect: ${questions.length-correct-unanswered} &nbsp; | &nbsp; Unanswered: ${unanswered}</p>`;
+  summary.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function scrollToUnanswered() {
+  const q = questions.find(q => !document.querySelector(`input[name="q${q.num}"]:checked`));
+  if (q) document.getElementById("q"+q.num).scrollIntoView({behavior:"smooth",block:"start"});
+  else alert("You answered all 84 questions.");
+}
+
+function resetTest() {
+  if (!confirm("Clear every answer and restart the test?")) return;
+  document.querySelectorAll('input[type="radio"]').forEach(i=>i.checked=false);
+  document.querySelectorAll(".result").forEach(r=>{r.style.display="none";r.innerHTML="";});
+  document.getElementById("summary").style.display="none";
+  updateProgress();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+render();
+updateProgress();
+</script>
+</body>
+</html>
